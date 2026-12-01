@@ -8,8 +8,24 @@
 	xmlns:p="http://primefaces.org/ui">
 
 	<h:form >
-			
-    	<p:menubar model="#{menuDinamico.model}" autoDisplay="false">
+
+		<script>
+		//<![CDATA[
+		(function () {
+			var proto = PrimeFaces.widget.Menubar.prototype;
+			if (proto._sinFocoEnHover) return;
+			var original = proto.bindFocusEvents;
+			proto.bindFocusEvents = function () {
+				original.apply(this, arguments);
+				// Evita que pasar el mouse sobre el menu robe el foco del campo activo (ej. codigo de barras)
+				this.links.off('mouseenter.tieredFocus');
+			};
+			proto._sinFocoEnHover = true;
+		})();
+		//]]>
+		</script>
+
+    	<p:menubar model="#{menuDinamico.model}" autoDisplay="false" toggleEvent="click">
 				
 			<f:facet name="options">
 						
