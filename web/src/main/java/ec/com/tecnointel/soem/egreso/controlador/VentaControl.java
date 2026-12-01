@@ -947,6 +947,17 @@ public class VentaControl extends PaginaControl implements Serializable {
 					Set<EgreDetaImpu> egreDetaImpus2 = new HashSet<EgreDetaImpu>(egreDetaImpus);
 					egreDeta2.setEgreDetaImpus(egreDetaImpus2);
 
+//					Coloca saldo actual, máximo y mínimo para pintar la fila (igual que en compras)
+					KardTotaView kardTotaViewBuscar = new KardTotaView();
+					kardTotaViewBuscar.setSucursalId(this.variablesSesion.getSucursal().getSucursalId());
+					kardTotaViewBuscar.setBodegaId(1);
+					kardTotaViewBuscar.setProductoId(egreDeta2.getProducto().getProductoId());
+					List<KardTotaView> kardTotaViewsSaldo = this.buscarKardTotaViews(kardTotaViewBuscar);
+					egreDeta2.getProducto().setStockActual(
+							kardTotaViewsSaldo.size() != 0 ? kardTotaViewsSaldo.get(0).getCantidSald() : BigDecimal.ZERO);
+					this.agregarControlMaxMin(egreDeta2);
+					this.controlarMaxMin(egreDeta2);
+
 					this.egreDetaDataTable.add(0, egreDeta2);
 
 				}
@@ -2616,6 +2627,15 @@ public class VentaControl extends PaginaControl implements Serializable {
 //		Se pinta las advertencias de máximo y mínimo
 		this.controlarMaxMin(egreDeta);
 
+//		Si se acumulo la cantidad en una fila existente, esa fila es la que se muestra
+//		y puede tener otra instancia de producto, por eso se le pinta tambien
+		if (this.variablesSesion.isAcumularCantidad() && egreDetaExiste.getProducto() != null
+				&& egreDetaExiste.getProducto() != egreDeta.getProducto()) {
+			egreDetaExiste.getProducto().setStockActual(cantidSald);
+			this.agregarControlMaxMin(egreDetaExiste);
+			this.controlarMaxMin(egreDetaExiste);
+		}
+
 		egreDetaImpus = this.crearEgreDetaImpu(egreDeta);
 		egreDeta.setEgreDetaImpus(egreDetaImpus);
 
@@ -2728,7 +2748,7 @@ public class VentaControl extends PaginaControl implements Serializable {
 		ProdBode prodBodeBuscar = new ProdBode();
 		prodBodeBuscar.setSucursal(this.variablesSesion.getSucursal());
 		prodBodeBuscar.setBodega(bodega);
-		prodBodeBuscar.setProducto(prodPrecSele.getProducto());
+		prodBodeBuscar.setProducto(egreDeta.getProducto());
 
 		List<ProdBode> prodBodes = this.buscarProdBode(prodBodeBuscar);
 
@@ -2759,6 +2779,21 @@ public class VentaControl extends PaginaControl implements Serializable {
 	public void controlarMaxMin(EgreDeta egreDeta) {
 
 		BigDecimal cantidadTotal = new BigDecimal(0);
+
+//		Filas cargadas de un documento grabado pueden no tener estos datos, se asume 0
+		Producto productoControl = egreDeta.getProducto();
+		if (productoControl.getStockActual() == null) {
+			productoControl.setStockActual(BigDecimal.ZERO);
+		}
+		if (productoControl.getMaximo() == null) {
+			productoControl.setMaximo(BigDecimal.ZERO);
+		}
+		if (productoControl.getMinimo() == null) {
+			productoControl.setMinimo(BigDecimal.ZERO);
+		}
+		if (egreDeta.getCantid() == null) {
+			egreDeta.setCantid(BigDecimal.ZERO);
+		}
 
 //		Suma o resta del saldo actual dependiendo se el documento es compra, ingreso o N/C, egreso
 		if (this.egreso.getDocuEgre().getDocumento().getFactor() >= 0) {
