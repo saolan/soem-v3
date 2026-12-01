@@ -153,12 +153,15 @@ a:hover {
 	border: none !important;
 }
 
-.stockMaximo {
-	background-color: #A4A4A4 /*#FA5858; */
+/* Mas especifico que el tema (.ui-widget-content, hover, seleccion) para que el color se vea */
+.ui-datatable tbody tr.stockMaximo,
+.ui-datatable tbody tr.stockMaximo > td {
+	background: rgb(205, 210, 240) !important; /*#FA5858; */
 }
 
-.stockMinimo {
-	background-color: #F5A9A9 /* #F3F781; */
+.ui-datatable tbody tr.stockMinimo,
+.ui-datatable tbody tr.stockMinimo > td {
+	background: rgb(237, 227, 158) !important; /* #F3F781; */
 }
 
 .ui-growl {
