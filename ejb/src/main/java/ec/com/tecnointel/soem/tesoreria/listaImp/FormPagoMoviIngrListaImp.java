@@ -99,6 +99,16 @@ public class FormPagoMoviIngrListaImp extends GestorListaSoem<FormPagoMoviIngr>
 			predicates.add(builder.equal(formPagoMoviIngrRoot.get("ingresoId"), ingresoId));
 		}
 
+		// Filtro por descripcion del documento (ej. PAGOS, DEPOSITO, ANTICIPO)
+		if (formPagoMoviIngr.getDocuMoviIngr() != null && formPagoMoviIngr.getDocuMoviIngr().getDocumento() != null) {
+			String documentoDescri = formPagoMoviIngr.getDocuMoviIngr().getDocumento().getDescri();
+			if (documentoDescri != null && !documentoDescri.isBlank()) {
+				predicates.add(builder.like(
+						builder.lower(formPagoMoviIngrRoot.get("docuMoviIngr").get("documento").<String> get("descri")),
+						'%' + documentoDescri.trim().toLowerCase() + '%'));
+			}
+		}
+
 //		String estado = formPagoMoviIngr.getEstado();
 //		if (estado != null) {
 //			predicates.add(builder.equal(builder.lower(formPagoMoviIngrRoot.<String> get("estado")), estado.toLowerCase()));
