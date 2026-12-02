@@ -289,6 +289,12 @@ public class FormPagoMoviEgreControl extends PaginaControl implements Serializab
 		formPagoMoviEgre = new FormPagoMoviEgre();
 		formPagoMoviEgre.setPersona(new Persona());
 
+//		Para el filtro de busqueda por descripcion de documento en lista.xhtml
+//		En registra.xhtml se reemplaza por el documento predeterminado en recuperar()
+		DocuMoviEgre docuMoviEgreBuscar = new DocuMoviEgre();
+		docuMoviEgreBuscar.setDocumento(new Documento());
+		formPagoMoviEgre.setDocuMoviEgre(docuMoviEgreBuscar);
+
 //		Date fecha = Util.cambiarFormatoFecha(new Date(), "dd-MM-yyyy");
 //		formPagoMoviEgre.setFecha(fecha);
 		formPagoMoviEgre.setFecha(LocalDate.now());
@@ -1094,11 +1100,13 @@ public class FormPagoMoviEgreControl extends PaginaControl implements Serializab
 			return false;
 		}
 
-		// Validar que exista al menos una cuenta por cobrar seleccionada
-		if (cxcSeles == null || cxcSeles.isEmpty()) {
-			context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, null,
-					"Debe seleccionar al menos una cuenta por cobrar"));
-			return false;
+		// Validar que exista al menos una cuenta por cobrar seleccionada y que no sea anticipo
+		if (!formPagoMoviEgre.getDocuMoviEgre().getTipo().equals("ANTICIPO")) {
+			if (cxcSeles == null || cxcSeles.isEmpty()) {
+				context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, null,
+						"Debe seleccionar al menos una cuenta por cobrar"));
+				return false;
+			}
 		}
 
 		// Sumar lo abonado / recibido en formas de pago
