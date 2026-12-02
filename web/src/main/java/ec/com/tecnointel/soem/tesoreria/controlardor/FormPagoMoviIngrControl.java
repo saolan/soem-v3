@@ -179,6 +179,12 @@ public class FormPagoMoviIngrControl extends PaginaControl implements Serializab
 		formPagoMoviIngr = new FormPagoMoviIngr();
 		formPagoMoviIngr.setPersona(new Persona());
 
+//		Para el filtro de busqueda por descripcion de documento en lista.xhtml
+//		En registra.xhtml se reemplaza por el documento predeterminado en recuperar()
+		DocuMoviIngr docuMoviIngrBuscar = new DocuMoviIngr();
+		docuMoviIngrBuscar.setDocumento(new Documento());
+		formPagoMoviIngr.setDocuMoviIngr(docuMoviIngrBuscar);
+
 //		Date fecha = Util.cambiarFormatoFecha(new Date(), "dd-MM-yyyy");
 //		formPagoMoviIngr.setFecha(fecha);
 		formPagoMoviIngr.setFecha(LocalDate.now());

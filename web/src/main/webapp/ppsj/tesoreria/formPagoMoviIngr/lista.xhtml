@@ -63,6 +63,14 @@
 						</div>
 
 						<div class="col-12 md:col-2">
+							<p:inputText id="documentoDescri"
+								value="#{formPagoMoviIngrControl.formPagoMoviIngr.docuMoviIngr.documento.descri}"
+								required="false" placeholder="Documento">
+								<f:validateBean for="documentoDescri" disabled="true" />
+							</p:inputText>
+						</div>
+
+						<div class="col-12 md:col-2">
 							<p:inputText id="numero"
 								value="#{formPagoMoviIngrControl.formPagoMoviIngr.numero}"
 								required="false" placeholder="Número">

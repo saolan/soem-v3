@@ -63,6 +63,14 @@
 						</div>
 
 						<div class="col-12 md:col-2">
+							<p:inputText id="documentoDescri"
+								value="#{formPagoMoviEgreControl.formPagoMoviEgre.docuMoviEgre.documento.descri}"
+								required="false" placeholder="Documento">
+								<f:validateBean for="documentoDescri" disabled="true" />
+							</p:inputText>
+						</div>
+
+						<div class="col-12 md:col-2">
 							<p:inputText id="numero"
 								value="#{formPagoMoviEgreControl.formPagoMoviEgre.numero}"
 								required="false" placeholder="Número">
@@ -79,15 +87,6 @@
 						</div>
 
 						<div class="col-12 md:col-2">
-							<p:selectBooleanCheckbox id="incluirCredito"
-								itemLabel="Incluir Crédito"
-								value="#{formPagoMoviEgreControl.incluirCredito}"
-								required="false">
-								<f:validateBean for="estado" disabled="true" />
-							</p:selectBooleanCheckbox>
-						</div>
-
-						<div class="col-12 md:col-2">
 							<p:selectOneMenu id="persVendFiltro"
 								value="#{formPagoMoviEgreControl.persVendFiltro}"
 								converter="omnifaces.SelectItemsConverter">
@@ -97,6 +96,15 @@
 								<f:selectItems value="#{formPagoMoviEgreControl.persVends}" var="perVend"
 									itemLabel="#{perVend.persona.apelli} #{perVend.persona.nombre}" itemValue="#{perVend}" />
 							</p:selectOneMenu>
+						</div>
+
+						<div class="col-12 md:col-2">
+							<p:selectBooleanCheckbox id="incluirCredito"
+								itemLabel="Incluir Crédito"
+								value="#{formPagoMoviEgreControl.incluirCredito}"
+								required="false">
+								<f:validateBean for="estado" disabled="true" />
+							</p:selectBooleanCheckbox>
 						</div>
 					</div>
 				</div>
