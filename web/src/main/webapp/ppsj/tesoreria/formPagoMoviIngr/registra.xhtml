@@ -179,7 +179,7 @@
 
 						<h:panelGroup id="cxpPanel">
 
-							<p:dataTable id="cxpList" scrollable="true" scrollHeight="200"
+							<p:dataTable id="cxpList" styleClass="detalleFactura detalleDosRegistros" scrollable="true" scrollHeight="200"
 								selectionMode="single" rowKey="#{_cxp.cxpId}"
 								emptyMessage="No se encontro datos" reflow="true"
 								value="#{formPagoMoviIngrControl.cxps}" var="_cxp"
@@ -193,25 +193,25 @@
         					Seleccione Cuenta Por Pagar  
     					</f:facet>
 
-								<p:column headerText="Emisión">
+								<p:column styleClass="colNum" headerText="Emisión">
 									<h:outputText value="#{_cxp.ingreso.fechaEmis}" />
 								</p:column>
 
-								<p:column headerText="Vencimiento">
+								<p:column styleClass="colNum colFinFila" headerText="Vencimiento">
 									<h:outputText value="#{_cxp.fechaVenc}" />
 								</p:column>
 
-								<p:column headerText="Núm.Doc.">
+								<p:column styleClass="colProducto colTitulo" headerText="Núm.Doc.">
 									<h:outputText value="#{_cxp.ingreso.numero}" />
 								</p:column>
 
-								<p:column headerText="Total" style="text-align: right">
+								<p:column styleClass="colNum" headerText="Total" style="text-align: right">
 									<h:outputText value="#{_cxp.total}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column headerText="Abono" style="text-align: right">
+								<p:column styleClass="colNum" headerText="Abono" style="text-align: right">
 									<p:commandLink id="abrirDialogoPagos" value="#{_cxp.abono}"
 										title="Consultar Pagos"
 										onclick="PF('consultarPagosDialogo').show();"
@@ -222,13 +222,13 @@
 									</p:commandLink>
 								</p:column>
 
-								<p:column headerText="Saldo" style="text-align: right">
+								<p:column styleClass="colNum colTotalNum" headerText="Saldo" style="text-align: right">
 									<h:outputText id="saldo" value="#{_cxp.saldo}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column headerText="Estado" style="text-align: right">
+								<p:column styleClass="colOp colTitulo" headerText="Estado" style="text-align: right">
 									<h:selectBooleanCheckbox id="estado" value="#{_cxp.estado}"
 										disabled="true" />
 								</p:column>
@@ -240,7 +240,7 @@
 
 						<h:panelGroup id="cxpSelePanel">
 
-							<p:dataTable id="cxpListSele" scrollable="true"
+							<p:dataTable id="cxpListSele" styleClass="detalleFactura detalleDosRegistros" scrollable="true"
 								scrollHeight="200" editable="true" editMode="cell"
 								emptyMessage="No se encontro datos" reflow="true"
 								value="#{formPagoMoviIngrControl.cxpSeles}" var="_cxp"
@@ -254,7 +254,7 @@
         					Detalle Pagos  
     					</f:facet>
 
-								<p:column headerText="Op." style="width:35px;text-align: center">
+								<p:column styleClass="colOp" headerText="Op." style="width:35px;text-align: center">
 
 									<p:commandLink styleClass="ui-icon ui-icon-trash"
 										title="eliminar" ajax="true"
@@ -267,37 +267,37 @@
 
 								</p:column>
 
-								<p:column headerText="Emisión">
+								<p:column styleClass="colNum" headerText="Emisión">
 									<h:outputText id="fecha" value="#{_cxp.ingreso.fechaEmis}" />
 								</p:column>
 
-								<p:column headerText="Vencimiento">
+								<p:column styleClass="colNum" headerText="Vencimiento">
 									<h:outputText id="fechaVenc" value="#{_cxp.fechaVenc}" />
 								</p:column>
 
-								<p:column headerText="Núm.Doc.">
+								<p:column styleClass="colProducto colTitulo" headerText="Núm.Doc.">
 									<h:outputText id="numero" value="#{_cxp.ingreso.numero}" />
 								</p:column>
 
-								<p:column headerText="Total" style="text-align: right">
+								<p:column styleClass="colNum" headerText="Total" style="text-align: right">
 									<h:outputText id="total" value="#{_cxp.total}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column headerText="Abono" style="text-align: right">
+								<p:column styleClass="colNum" headerText="Abono" style="text-align: right">
 									<h:outputText id="abono" value="#{_cxp.abono}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column headerText="Saldo" style="text-align: right">
+								<p:column styleClass="colNum" headerText="Saldo" style="text-align: right">
 									<h:outputText id="Saldo" value="#{_cxp.total - _cxp.abono}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column headerText="Pago" style="text-align: right">
+								<p:column styleClass="colNum colTotalNum" headerText="Pago" style="text-align: right">
 									<p:cellEditor>
 										<f:facet name="output">
 											<h:outputText id="saldoOutput" value="#{_cxp.saldo}">
