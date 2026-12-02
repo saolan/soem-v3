@@ -373,7 +373,7 @@
 
 						<div class="card">
 
-							<p:dataTable id="ingresoDetaList"
+							<p:dataTable id="ingresoDetaList" styleClass="detalleFactura"
 								emptyMessage="No se encontro datos" editable="true"
 								editMode="cell" scrollable="true" scrollHeight="333"
 								value="#{compraControl.ingrDetaDataTable}" var="_ingrDeta"
@@ -384,7 +384,7 @@
 									<p:outputLabel value="Detalle Compra" />
 								</f:facet>
 
-								<p:column style="width:25%;text-align: center" headerText="Op.">
+								<p:column styleClass="colOp" style="width:25%;text-align: center" headerText="Op.">
 
 									<div class="link-container">
 
@@ -409,20 +409,20 @@
 
 								</p:column>
 
-								<p:column headerText="Producto"
+								<p:column styleClass="colProducto" headerText="Producto"
 									style="width:95%;text-align: left"
 									rendered="#{!variablesSesion.mostrarCodigoIngrDeta}">
 									<h:outputText id="descri" value="#{_ingrDeta.producto.descri}" />
 								</p:column>
 
-								<p:column headerText="Producto"
+								<p:column styleClass="colProducto" headerText="Producto"
 									style="width:95%;text-align: left"
 									rendered="#{variablesSesion.mostrarCodigoIngrDeta}">
 									<h:outputText id="descriCodigo"
 										value="#{_ingrDeta.producto.descri}~#{_ingrDeta.producto.codigoBarra}" />
 								</p:column>
 
-								<p:column headerText="Cant." style="width:30%;text-align: left">
+								<p:column styleClass="colNum" headerText="Cant." style="width:30%;text-align: left">
 									<p:inputText id="cantidInput" value="#{_ingrDeta.cantid}"
 										style="text-align: right"
 										onfocus="this.setSelectionRange(0, this.value.length)">
@@ -432,7 +432,7 @@
 									</p:inputText>
 								</p:column>
 
-								<p:column headerText="Costo" style="width:30%;text-align: left">
+								<p:column styleClass="colNum" headerText="Costo" style="width:30%;text-align: left">
 									<p:inputText id="costoInput" value="#{_ingrDeta.costo}"
 										style="text-align: right"
 										onfocus="this.setSelectionRange(0, this.value.length)"
@@ -444,7 +444,7 @@
 
 								</p:column>
 
-								<p:column headerText="Pvp/Presen"
+								<p:column styleClass="colNum" headerText="Pvp/Presen"
 									style="width:30%;text-align: left">
 
 									<p:commandLink id="abrirDialogo"
@@ -463,13 +463,13 @@
 
 								</p:column>
 
-								<p:column headerText="PVP" style="width:30%;text-align: left"
+								<p:column styleClass="colNum" headerText="PVP" style="width:30%;text-align: left"
 									rendered="#{ingresoControl.rolPermiso.get(4380)}">
 									<h:outputText id="precioConImpu"
 										value="#{_ingrDeta.precioConImpu}" />
 								</p:column>
 
-								<p:column headerText="Des.%" style="width:30%;text-align: left"
+								<p:column styleClass="colNum" headerText="Des.%" style="width:30%;text-align: left"
 									rendered="#{ingresoControl.rolPermiso.get(4381)}">
 									<p:inputText id="descueInput" value="#{_ingrDeta.descue}"
 										style="text-align: right"
@@ -480,7 +480,7 @@
 									</p:inputText>
 								</p:column>
 
-								<p:column headerText="Des.$" style="width:30%;text-align: left"
+								<p:column styleClass="colNum" headerText="Des.$" style="width:30%;text-align: left"
 									rendered="#{ingresoControl.rolPermiso.get(4382)}">
 									<p:inputText id="descueValoInput"
 										value="#{_ingrDeta.descueValo}" style="text-align: right"
@@ -491,7 +491,7 @@
 									</p:inputText>
 								</p:column>
 
-								<p:column id="impuestoPorcenCol" headerText="Iva.%"
+								<p:column styleClass="colNum" id="impuestoPorcenCol" headerText="Iva.%"
 									style="width:30%;text-align: left">
 									<h:outputText id="impuestoPorcen"
 										value="#{_ingrDeta.producto.dimm.porcen}">
@@ -499,14 +499,14 @@
 									</h:outputText>
 								</p:column>
 
-								<p:column id="totalCol" headerText="Total"
+								<p:column styleClass="colNum colTotalNum" id="totalCol" headerText="Total"
 									style="width:35%;text-align: right">
 									<h:outputText id="total" value="#{_ingrDeta.total}">
 										<f:convertNumber pattern="#0.00" locale="en-US" />
 									</h:outputText>
 								</p:column>
 
-								<p:column id="totalPrecioCol" headerText="Total Precio"
+								<p:column styleClass="colTotal" id="totalPrecioCol" headerText="Total Precio"
 									style="width:35%;text-align: right"
 									rendered="#{ingresoControl.rolPermiso.get(4383)}">
 									<h:outputText id="totalPrecio"
