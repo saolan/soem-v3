@@ -1,16 +1,23 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
 	xmlns:ui="jakarta.faces.facelets" xmlns:p="http://primefaces.org/ui">
 <h:head>
+	<f:facet name="first">
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</f:facet>
 	<!--
 	Titulo de las paginas
 	Viene como parametro el nombre de cada pagina  -->
 	<title>#{empty pageTitle ? 'Soem' : pageTitle}</title>
-	<title>Soem</title>
 
 	<h:outputStylesheet name="layout.css" library="css" />
 	<h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
-	<h:outputStylesheet name="screen.css" library="css" />
+	<!--
+	screen.css se carga con un parametro de version (v=...) para que el navegador
+	no use una copia vieja en cache. Al modificar screen.css, incremente el valor de v.
+	Se renderiza al final del head, despues de los CSS de PrimeFaces. -->
+	<link rel="stylesheet" type="text/css"
+		href="#{request.contextPath}/jakarta.faces.resource/screen.css.xhtml?ln=css&amp;v=3.0.11.01" />
 </h:head>
 
 <h:body>

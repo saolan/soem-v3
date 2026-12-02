@@ -501,7 +501,7 @@
 
 						<div class="card">
 
-							<p:dataTable id="egresoDetaList" reflow="true"
+							<p:dataTable id="egresoDetaList" reflow="true" styleClass="detalleFactura"
 								emptyMessage="No se encontro datos" editable="true"
 								editMode="cell" style="margin-top:-6px;" scrollable="true"
 								scrollHeight="355" value="#{ventaControl.egreDetaDataTable}"
@@ -516,7 +516,7 @@
 									partialSubmit="true"
 									listener="#{ventaControl.modificarCelda}" />
 
-								<p:column style="width:20%;text-align:center;" headerText="Op.">
+								<p:column styleClass="colOp" style="width:20%;text-align:center;" headerText="Op.">
 
 									<div class="link-container">
 
@@ -541,20 +541,20 @@
 
 								</p:column>
 
-								<p:column headerText="Producto"
+								<p:column styleClass="colProducto" headerText="Producto"
 									style="width:90%;text-align: left"
 									rendered="#{!variablesSesion.mostrarCodigoEgreDeta}">
 									<h:outputText id="descri" value="#{_egreDeta.producto.descri}" />
 								</p:column>
 
-								<p:column headerText="Producto"
+								<p:column styleClass="colProducto" headerText="Producto"
 									style="width:90%;text-align: left"
 									rendered="#{variablesSesion.mostrarCodigoEgreDeta}">
 									<h:outputText id="descriCodigo"
 										value="#{_egreDeta.producto.descri}~#{_egreDeta.producto.codigo}" />
 								</p:column>
 
-								<p:column headerText="Cantidad"
+								<p:column styleClass="colNum" headerText="Cantidad"
 									style="width:30%;text-align: left">
 									<p:cellEditor>
 										<f:facet name="output">
@@ -571,7 +571,7 @@
 									</p:cellEditor>
 								</p:column>
 
-								<p:column headerText="Pvp/Presen"
+								<p:column styleClass="colNum" headerText="Pvp/Presen"
 									style="width:30%;text-align: left">
 
 									<p:commandLink id="abrirDialogo"
@@ -595,7 +595,7 @@
 
 								</p:column>
 
-								<p:column id="precioConImpuCol" headerText="PVP"
+								<p:column styleClass="colNum" id="precioConImpuCol" headerText="PVP"
 									style="width:30%;text-align: left">
 									<p:cellEditor>
 										<f:facet name="output">
@@ -614,7 +614,7 @@
 									</p:cellEditor>
 								</p:column>
 
-								<p:column headerText="Descto" style="width:30%;text-align: left">
+								<p:column styleClass="colDescto" headerText="Descto" style="width:30%;text-align: left">
 									<p:cellEditor>
 										<f:facet name="output">
 											<h:outputText id="descueOutput" value="#{_egreDeta.descue}" />
@@ -627,7 +627,7 @@
 									</p:cellEditor>
 								</p:column>
 
-								<p:column id="totalConImpuCol" headerText="Total"
+								<p:column styleClass="colTotal" id="totalConImpuCol" headerText="Total"
 									style="width:35%;text-align: left">
 									<h:outputText id="totalConImpu" style="text-align: right"
 										value="#{_egreDeta.totalConImpu}">
